@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respire ton Qì</title>
+<meta name="claude:search" content="Page d'accueil vitrine de Respire ton Qì, énergéticienne, arts énergétiques chinois et sophrologie. Fond bleu profond, logo blanc et cinq coups de pinceau colorés, un par élément (Bois, Feu, Terre, Métal, Eau), qui révèlent chacun une courte description. Un bouton mène à la réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#22505d}
+body{margin:0;min-height:100vh;color:#fff;font-family:Figtree,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at 50% 34%,#266271 0%,#225260 62%,#22505d 100%) #22505d}
+:focus-visible{outline:3px solid #8fc9d3;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;display:flex;flex-direction:column;align-items:center;max-width:1280px;margin:auto;padding:64px 120px 72px;text-align:center}
+.logo{height:120px;width:auto;margin-bottom:40px;filter:brightness(0) invert(1)}
+.book{position:absolute;top:36px;right:44px;padding:14px 28px;border-radius:999px;border:2px solid rgba(255,255,255,.45);color:#fff;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.book:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.trade{margin:0 0 20px;font-size:13px;font-weight:700;letter-spacing:.22em;line-height:1.7;text-transform:uppercase;color:#8fc9d3}
+h1{margin:0 0 24px;max-width:860px;font:500 clamp(38px,5.4vw,60px)/1.1 Lora,Georgia,serif;text-wrap:balance}
+.lead{margin:0 0 40px;max-width:660px;font-size:clamp(17px,1.7vw,20px);line-height:1.7;color:rgba(255,255,255,.86)}
+.enter{padding:20px 46px;border-radius:999px;background:#fff;color:#12303a;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.enter:hover{background:#cfe4e8}
+.or{margin:26px 0 0;padding:10px 24px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;font-size:15px;color:rgba(255,255,255,.85)}
+@media(max-width:760px){header{padding:24px 24px 48px}.book{position:static;align-self:flex-end;margin-bottom:28px;padding:12px 22px;font-size:14px}.logo{height:104px;margin-bottom:30px}.trade{font-size:13px;letter-spacing:.12em}.enter{padding:18px 28px;font-size:15px;letter-spacing:.06em}}
+</style>
+<header>
+  <a class="book" href="https://calendar.app.google/mZmh2a862Rrob35b8" target="_blank" rel="noopener">Réserver</a>
+  <img class="logo" src="logo-rtq.png" alt="Respire ton Qì">
+  <p class="trade">Énergéticienne · arts énergétiques chinois · sophrologie</p>
+  <h1>Réalise ton œuvre d’âme</h1>
+  <p class="lead">Comme un tableau, ton énergie se compose de plusieurs couches. Souvent, une couleur domine, et d’autres attendent encore d’être révélées. Tout l’art consiste à comprendre quelle touche rendra ton tableau extraordinaire. Viens découvrir comment se compose le tien.</p>
+  <a class="enter" href="#couleurs">Découvre toute la palette</a>
+  <p class="or">ou entre par l’une des couleurs</p>
+</header>
+<style>
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 12px;max-width:1280px;margin:auto;padding:24px 56px 80px}
+.door{position:relative;flex:0 0 calc(20% - 9.6px);display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:0;border:0;border-radius:20px;background:none;color:inherit;font:inherit;cursor:pointer;transition:transform .26s ease}
+.door.on{z-index:10;transform:translateY(-6px)}
+.stroke{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:290px}
+.stroke svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(var(--tilt));filter:drop-shadow(0 14px 22px rgba(8,26,32,.45))}
+.char,.name{position:relative;transform:rotate(var(--tilt));transition:opacity .22s ease}
+.char{font:76px/1 "Songti SC","Noto Serif SC","SimSun",serif;color:rgba(251,246,234,.94)}
+.name{margin-top:16px;font:500 27px/1.2 Lora,Georgia,serif}
+.msg{position:absolute;left:50%;top:46%;z-index:5;display:flex;align-items:center;justify-content:center;width:300px;min-height:260px;padding:40px 42px;font:italic 19px/1.5 Lora,Georgia,serif;text-shadow:0 1px 3px rgba(0,0,0,.25);background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 16px 26px rgba(8,26,32,.5));pointer-events:none;opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--dx,0px)),-50%) scale(.55);transition:opacity .26s ease,transform .26s ease,visibility .26s}
+.on .msg{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),-50%)}
+.on .char,.on .name{opacity:0}
+.py{font-size:14px;color:rgba(255,255,255,.78)}
+.hint{font:italic 17px/1.3 Lora,Georgia,serif}
+@media(max-width:900px){main{padding-inline:20px}.door{flex-basis:calc(33.33% - 8px)}}
+@media(max-width:560px){.door{flex-basis:calc(50% - 6px)}.stroke{height:260px}}
+#bois{--fill:#66744f;--dark:#56663c;--light:#9aa77c;--tilt:-4deg}#bois .msg{background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-8%25%22%20width%3D%22116%25%22%20height%3D%22116%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.025%22%20numOctaves%3D%223%22%20seed%3D%223%22%20result%3D%22e%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22e%22%20scale%3D%2218%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%20result%3D%22r%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.4%200.012%22%20numOctaves%3D%222%22%20seed%3D%2211%22%20result%3D%22st%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%22%20result%3D%22sh%22%2F%3E%3CfeComposite%20in%3D%22sh%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22shIn%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%20-1.2%200%200%200%200.35%22%20result%3D%22li%22%2F%3E%3CfeComposite%20in%3D%22li%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22liIn%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22r%22%2F%3E%3CfeMergeNode%20in%3D%22shIn%22%2F%3E%3CfeMergeNode%20in%3D%22liIn%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23b%29%22%20fill%3D%22%2356663c%22%20d%3D%22M42%2032%20C100%208%20196%2016%20258%2028%20C290%2060%20284%20118%20290%20168%20C294%20210%20276%20238%20238%20248%20C178%20260%20110%20252%2054%20244%20C20%20234%2010%20198%2014%20150%20C18%20100%208%2058%2042%2032%20Z%22%2F%3E%3C%2Fsvg%3E)}
+#feu{--fill:#a9583c;--dark:#a24a2b;--light:#dc9a7e;--tilt:3deg}#feu .msg{background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-8%25%22%20width%3D%22116%25%22%20height%3D%22116%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.025%22%20numOctaves%3D%223%22%20seed%3D%224%22%20result%3D%22e%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22e%22%20scale%3D%2218%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%20result%3D%22r%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.4%200.012%22%20numOctaves%3D%222%22%20seed%3D%2211%22%20result%3D%22st%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%22%20result%3D%22sh%22%2F%3E%3CfeComposite%20in%3D%22sh%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22shIn%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%20-1.2%200%200%200%200.35%22%20result%3D%22li%22%2F%3E%3CfeComposite%20in%3D%22li%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22liIn%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22r%22%2F%3E%3CfeMergeNode%20in%3D%22shIn%22%2F%3E%3CfeMergeNode%20in%3D%22liIn%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23b%29%22%20fill%3D%22%23a24a2b%22%20d%3D%22M42%2032%20C100%208%20196%2016%20258%2028%20C290%2060%20284%20118%20290%20168%20C294%20210%20276%20238%20238%20248%20C178%20260%20110%20252%2054%20244%20C20%20234%2010%20198%2014%20150%20C18%20100%208%2058%2042%2032%20Z%22%2F%3E%3C%2Fsvg%3E)}
+#terre{--fill:#8f663b;--dark:#85592a;--light:#cfac78;--tilt:-2deg}#terre .msg{background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-8%25%22%20width%3D%22116%25%22%20height%3D%22116%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.025%22%20numOctaves%3D%223%22%20seed%3D%225%22%20result%3D%22e%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22e%22%20scale%3D%2218%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%20result%3D%22r%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.4%200.012%22%20numOctaves%3D%222%22%20seed%3D%2211%22%20result%3D%22st%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%22%20result%3D%22sh%22%2F%3E%3CfeComposite%20in%3D%22sh%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22shIn%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%20-1.2%200%200%200%200.35%22%20result%3D%22li%22%2F%3E%3CfeComposite%20in%3D%22li%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22liIn%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22r%22%2F%3E%3CfeMergeNode%20in%3D%22shIn%22%2F%3E%3CfeMergeNode%20in%3D%22liIn%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23b%29%22%20fill%3D%22%2385592a%22%20d%3D%22M42%2032%20C100%208%20196%2016%20258%2028%20C290%2060%20284%20118%20290%20168%20C294%20210%20276%20238%20238%20248%20C178%20260%20110%20252%2054%20244%20C20%20234%2010%20198%2014%20150%20C18%20100%208%2058%2042%2032%20Z%22%2F%3E%3C%2Fsvg%3E)}
+#metal{--fill:#6b6e88;--dark:#5a5d7c;--light:#a4a7c0;--tilt:5deg}#metal .msg{background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-8%25%22%20width%3D%22116%25%22%20height%3D%22116%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.025%22%20numOctaves%3D%223%22%20seed%3D%226%22%20result%3D%22e%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22e%22%20scale%3D%2218%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%20result%3D%22r%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.4%200.012%22%20numOctaves%3D%222%22%20seed%3D%2211%22%20result%3D%22st%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%22%20result%3D%22sh%22%2F%3E%3CfeComposite%20in%3D%22sh%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22shIn%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%20-1.2%200%200%200%200.35%22%20result%3D%22li%22%2F%3E%3CfeComposite%20in%3D%22li%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22liIn%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22r%22%2F%3E%3CfeMergeNode%20in%3D%22shIn%22%2F%3E%3CfeMergeNode%20in%3D%22liIn%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23b%29%22%20fill%3D%22%235a5d7c%22%20d%3D%22M42%2032%20C100%208%20196%2016%20258%2028%20C290%2060%20284%20118%20290%20168%20C294%20210%20276%20238%20238%20248%20C178%20260%20110%20252%2054%20244%20C20%20234%2010%20198%2014%20150%20C18%20100%208%2058%2042%2032%20Z%22%2F%3E%3C%2Fsvg%3E)}
+#eau{--fill:#397887;--dark:#2b6e7e;--light:#80bcc8;--tilt:-3deg}#eau .msg{background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-8%25%22%20width%3D%22116%25%22%20height%3D%22116%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.025%22%20numOctaves%3D%223%22%20seed%3D%227%22%20result%3D%22e%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22e%22%20scale%3D%2218%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%20result%3D%22r%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.4%200.012%22%20numOctaves%3D%222%22%20seed%3D%2211%22%20result%3D%22st%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%22%20result%3D%22sh%22%2F%3E%3CfeComposite%20in%3D%22sh%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22shIn%22%2F%3E%3CfeColorMatrix%20in%3D%22st%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%20-1.2%200%200%200%200.35%22%20result%3D%22li%22%2F%3E%3CfeComposite%20in%3D%22li%22%20in2%3D%22r%22%20operator%3D%22in%22%20result%3D%22liIn%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22r%22%2F%3E%3CfeMergeNode%20in%3D%22shIn%22%2F%3E%3CfeMergeNode%20in%3D%22liIn%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23b%29%22%20fill%3D%22%232b6e7e%22%20d%3D%22M42%2032%20C100%208%20196%2016%20258%2028%20C290%2060%20284%20118%20290%20168%20C294%20210%20276%20238%20238%20248%20C178%20260%20110%20252%2054%20244%20C20%20234%2010%20198%2014%20150%20C18%20100%208%2058%2042%2032%20Z%22%2F%3E%3C%2Fsvg%3E)}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<filter id="rtq-brush" x="-20%" y="-10%" width="140%" height="125%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="edgeNoise"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="18" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
+                <feTurbulence type="fractalNoise" baseFrequency="0.55 0.01" numOctaves="2" seed="11" result="streaks"></feTurbulence>
+                <feColorMatrix in="streaks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.55" result="gaps"></feColorMatrix>
+                <feComposite in="rough" in2="gaps" operator="in" result="dry"></feComposite>
+                <feColorMatrix in="streaks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 -0.42" result="shade"></feColorMatrix>
+                <feComposite in="shade" in2="dry" operator="in" result="shadeIn"></feComposite>
+                <feColorMatrix in="streaks" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.2 0 0 0 0.42" result="shine"></feColorMatrix>
+                <feComposite in="shine" in2="dry" operator="in" result="shineIn"></feComposite>
+                <feMerge><feMergeNode in="dry"></feMergeNode><feMergeNode in="shadeIn"></feMergeNode><feMergeNode in="shineIn"></feMergeNode></feMerge>
+              </filter>
+<g id="trait" filter="url(#rtq-brush)">
+<path style="fill:var(--fill)" d="M70 30 C82 12 122 8 140 20 C152 28 154 44 150 60 C145 86 156 112 151 142 C146 174 157 202 151 232 C147 256 154 274 147 292 L151 320 L141 297 L137 328 L129 299 L121 332 L115 301 L105 326 L101 299 L91 320 L87 297 L77 314 L74 291 C64 268 57 246 60 220 C63 190 50 164 54 134 C58 104 47 80 54 58 C57 44 62 36 70 30 Z"/>
+<path style="fill:none;stroke:var(--dark);stroke-width:9;stroke-linecap:round;opacity:.55" d="M68 44 C72 120 62 200 74 288 M100 26 C96 110 104 210 98 310 M134 34 C140 120 130 220 140 292"/>
+<path style="fill:none;stroke:var(--light);stroke-width:2.5;stroke-linecap:round;opacity:.45" d="M84 28 C88 120 80 210 86 300 M116 20 C112 110 120 200 114 316 M146 60 C149 130 143 210 148 266"/>
+<g style="fill:var(--fill)"><circle cx="166" cy="74" r="4"/><circle cx="38" cy="206" r="5"/><circle cx="44" cy="226" r="2.5"/><circle cx="170" cy="250" r="3"/></g>
+</g>
+</defs></svg>
+<main id="couleurs">
+    <button type="button" class="door" id="bois" aria-expanded="false">
+      <span class="stroke">
+        <svg viewBox="0 0 200 330" aria-hidden="true"><use href="#trait"/></svg>
+        <span class="char" lang="zh">木</span>
+        <span class="name">Bois</span>
+        <span class="msg">Tu es une personne pédagogue qui aime planifier pour atteindre ses objectifs, alors tu as sûrement une dominante Bois.</span>
+      </span>
+      <span class="py">mù (bois)</span>
+      <span class="hint">La croissance</span>
+    </button>
+    <button type="button" class="door" id="feu" aria-expanded="false">
+      <span class="stroke">
+        <svg viewBox="0 0 200 330" aria-hidden="true"><use href="#trait"/></svg>
+        <span class="char" lang="zh">火</span>
+        <span class="name">Feu</span>
+        <span class="msg">Tu es une personne passionnée et pleine de dynamisme, alors tu as sûrement une dominante Feu.</span>
+      </span>
+      <span class="py">huǒ (feu)</span>
+      <span class="hint">La passion</span>
+    </button>
+    <button type="button" class="door" id="terre" aria-expanded="false">
+      <span class="stroke">
+        <svg viewBox="0 0 200 330" aria-hidden="true"><use href="#trait"/></svg>
+        <span class="char" lang="zh">土</span>
+        <span class="name">Terre</span>
+        <span class="msg">Tu es une personne stable, de confiance, à qui l’on se confie souvent, alors tu as sûrement une dominante Terre.</span>
+      </span>
+      <span class="py">tǔ (terre)</span>
+      <span class="hint">La stabilité</span>
+    </button>
+    <button type="button" class="door" id="metal" aria-expanded="false">
+      <span class="stroke">
+        <svg viewBox="0 0 200 330" aria-hidden="true"><use href="#trait"/></svg>
+        <span class="char" lang="zh">金</span>
+        <span class="name">Métal</span>
+        <span class="msg">Tu es une personne franche, qui dit les choses et n’a pas peur de prendre des décisions, alors tu as sûrement une dominante Métal.</span>
+      </span>
+      <span class="py">jīn (métal)</span>
+      <span class="hint">La clarté</span>
+    </button>
+    <button type="button" class="door" id="eau" aria-expanded="false">
+      <span class="stroke">
+        <svg viewBox="0 0 200 330" aria-hidden="true"><use href="#trait"/></svg>
+        <span class="char" lang="zh">水</span>
+        <span class="name">Eau</span>
+        <span class="msg">Tu es une personne novatrice, un peu philosophe, qui aime comprendre les choses en profondeur, alors tu as sûrement une dominante Eau.</span>
+      </span>
+      <span class="py">shuǐ (eau)</span>
+      <span class="hint">La sagesse</span>
+    </button>
+</main>
+<script>
+{
+  const doors = [...document.querySelectorAll('.door')];
+  // Affiche le message d'une couleur en le gardant dans l'écran
+  const show = door => doors.forEach(d => {
+    const on = d === door;
+    if (on) {
+      const r = d.getBoundingClientRect(), mid = r.left + r.width / 2, half = 158;
+      const w = document.documentElement.clientWidth;
+      d.style.setProperty('--dx', Math.max(half - mid, Math.min(0, w - half - mid)) + 'px');
+    }
+    d.classList.toggle('on', on);
+    d.setAttribute('aria-expanded', on);
+  });
+  let mouse = false;
+  doors.forEach(d => {
+    d.addEventListener('pointerenter', e => { mouse = e.pointerType === 'mouse'; if (mouse) show(d); });
+    d.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(null); });
+    d.addEventListener('click', e => show(!(mouse && e.detail) && d.classList.contains('on') ? null : d));
+    d.addEventListener('blur', () => { if (d.classList.contains('on')) show(null); });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
+}
+</script>
+</body>
+</html>
