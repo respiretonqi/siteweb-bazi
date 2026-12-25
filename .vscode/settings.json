@@ -26,6 +26,11 @@
       "label": "$(cloud-upload) Commit & Push",
       "task": "Git: Commit and Push",
       "tooltip": "Add every change, ask for a commit message, and push"
+    },
+    {
+      "label": "$(terminal) Launch Claude",
+      "task": "Open Claude in terminal",
+      "tooltip": "Open Claude in the terminal"
     }
   ]
 }

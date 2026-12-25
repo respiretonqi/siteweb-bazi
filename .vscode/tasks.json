@@ -1,122 +1,130 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Run local server",
-      "type": "process",
-      "command": "python",
-      "args": [
-        "-m",
-        "http.server",
-        "5500",
-        "--bind",
-        "127.0.0.1"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Open local page",
-      "type": "process",
-      "command": "cmd.exe",
-      "args": [
-        "/c",
-        "start",
-        "http://localhost:5500"
-      ],
-      "problemMatcher": []
-    },
-    {
-      "label": "Stop local server",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "Get-NetTCPConnection -State Listen -LocalPort 5500 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
-      ],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Git: Add all",
-      "type": "process",
-      "command": "git",
-      "args": [
-        "add",
-        "."
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Git: Commit",
-      "type": "process",
-      "command": "git",
-      "args": [
-        "commit",
-        "-m",
-        "${input:commitMessage}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Git: Push",
-      "type": "process",
-      "command": "git",
-      "args": [
-        "push"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Git: Commit and Push",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "& git add .; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & git commit -m $env:COMMIT_MESSAGE; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & git push; exit $LASTEXITCODE"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "COMMIT_MESSAGE": "${input:commitMessage}"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": []
-    }
-  ],
-  "inputs": [
-    {
-      "id": "commitMessage",
-      "type": "promptString",
-      "description": "Commit message",
-      "default": "Update website"
-    }
-  ]
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run local server",
+			"type": "process",
+			"command": "python",
+			"args": [
+				"-m",
+				"http.server",
+				"5500",
+				"--bind",
+				"127.0.0.1"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Open local page",
+			"type": "process",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"start",
+				"http://localhost:5500"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop local server",
+			"type": "process",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-NetTCPConnection -State Listen -LocalPort 5500 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
+			],
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Git: Add all",
+			"type": "process",
+			"command": "git",
+			"args": [
+				"add",
+				"."
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Git: Commit",
+			"type": "process",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"${input:commitMessage}"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Git: Push",
+			"type": "process",
+			"command": "git",
+			"args": [
+				"push"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Git: Commit and Push",
+			"type": "process",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"& git add .; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & git commit -m $env:COMMIT_MESSAGE; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & git push; exit $LASTEXITCODE"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"env": {
+					"COMMIT_MESSAGE": "${input:commitMessage}"
+				}
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Open Claude in terminal",
+			"type": "shell",
+			"command": "claude",
+			"args": [],
+			"isBackground": false,
+			"group": "none"
+		}
+	],
+	"inputs": [
+		{
+			"id": "commitMessage",
+			"type": "promptString",
+			"description": "Commit message",
+			"default": "Update website"
+		}
+	]
 }
