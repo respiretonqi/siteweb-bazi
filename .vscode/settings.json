@@ -1,0 +1,31 @@
+{
+  "VsCodeTaskButtons.showCounter": false,
+  "VsCodeTaskButtons.tasks": [
+    {
+      "label": "$(server-process) Server",
+      "tasks": [
+        {
+          "label": "Start local server",
+          "task": "Run local server",
+          "description": "$(play) Start the page at localhost:5500"
+        },
+        {
+          "label": "Open local page",
+          "task": "Open local page",
+          "description": "$(link-external) Open localhost:5500 in your browser"
+        },
+        {
+          "label": "Stop local server",
+          "task": "Stop local server",
+          "description": "$(stop) Stop the server on port 5500"
+        }
+      ],
+      "tooltip": "Local server actions"
+    },
+    {
+      "label": "$(cloud-upload) Commit & Push",
+      "task": "Git: Commit and Push",
+      "tooltip": "Add every change, ask for a commit message, and push"
+    }
+  ]
+}
